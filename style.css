@@ -338,6 +338,10 @@ h2 {
     padding: 0 24px;
 }
 
+.built ul.plain {
+    margin-top: 20px;
+}
+
 .built h3 {
     font-size: 1.25rem;
     letter-spacing: -0.01em;
@@ -346,7 +350,7 @@ h2 {
 
 .built li {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
     gap: 24px;
     padding: 16px 0;
     border-top: 1px solid var(--line);
@@ -360,7 +364,7 @@ h2 {
 .flow {
     display: flex;
     align-items: stretch;
-    margin: 20px 0 28px;
+    margin: 28px 0 0;
 }
 
 .flow-node {

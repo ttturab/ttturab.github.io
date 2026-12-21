@@ -51,9 +51,16 @@
             </div>
             <div class="built">
                 <div class="built-head">
-                    <h3>How it's built</h3>
+                    <h3>What it does</h3>
                     <button class="btn-secondary" type="button" data-open="sheet-myfarmtsm">See the diagrams</button>
                 </div>
+                <ul class="plain">
+                    <li><span class="built-label">The whole herd on one phone</span><span>Every animal's health, treatments, vaccinations and weight are kept in one place, so nothing gets forgotten or lost.</span></li>
+                    <li><span class="built-label">Works without internet</span><span>Changes made in the barn are saved on the phone and sent on their own once it is back online.</span></li>
+                    <li><span class="built-label">Shows where the money goes</span><span>Expenses, income, loans and feed costs are tracked together, so the farm knows what each animal really costs.</span></li>
+                    <li><span class="built-label">Keeps an eye on the market</span><span>Daily beef and feed prices from Turkish commodity exchanges sit next to the farm's own numbers.</span></li>
+                    <li><span class="built-label">The whole team shares the work</span><span>Family and workers use the same farm, and each person sees only what their role allows.</span></li>
+                </ul>
                 <div class="flow" role="img" aria-label="MyFarmTSM architecture: Flutter app with an offline queue talks to a Node.js and Express API on Render, which stores data in PostgreSQL on Neon">
                     <div class="flow-node"><strong>Flutter app</strong><span>on the phone, with an offline queue</span></div>
                     <span class="flow-arrow" aria-hidden="true"></span>
@@ -61,13 +68,6 @@
                     <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-node"><strong>PostgreSQL</strong><span>Neon</span></div>
                 </div>
-                <ul class="plain">
-                    <li><span class="built-label">Works offline</span><span>Weights, treatments, sick and recovered animals, and chores are saved on the phone and sent when the connection returns. A change the server refuses is kept for review, not lost.</span></li>
-                    <li><span class="built-label">Farms and roles</span><span>One account can work on several farms. Every request is scoped to one farm, and each screen shows only the actions the user's role allows.</span></li>
-                    <li><span class="built-label">Feed stock</span><span>Feed is tracked in purchase lots and used oldest first (FIFO). A daily feed ledger books what each ration consumed.</span></li>
-                    <li><span class="built-label">Money</span><span>Amounts are stored as whole kuruş, never as floating-point numbers.</span></li>
-                    <li><span class="built-label">Quality and hosting</span><span>CI runs type checks, linting, tests with coverage floors and a duplication limit on every push. It deploys to Render with a Neon PostgreSQL database.</span></li>
-                </ul>
             </div>
         </section>
 
@@ -85,9 +85,15 @@
             </div>
             <div class="built">
                 <div class="built-head">
-                    <h3>How it's built</h3>
+                    <h3>What it does</h3>
                     <button class="btn-secondary" type="button" data-open="sheet-genie5">See the diagrams</button>
                 </div>
+                <ul class="plain">
+                    <li><span class="built-label">Saves researchers from reading thousands of papers</span><span>Ask about a disease and a list of genes, and get a map of how those genes affect each other.</span></li>
+                    <li><span class="built-label">Every link shows its evidence</span><span>The exact sentence and PubMed paper behind each link are one click away, so a researcher can check it in seconds.</span></li>
+                    <li><span class="built-label">Says how sure it is</span><span>Each link is marked by how well the research backs it, so weak links are not mistaken for facts.</span></li>
+                    <li><span class="built-label">Runs on a single laptop</span><span>No cloud service or paid AI is needed.</span></li>
+                </ul>
                 <div class="flow" role="img" aria-label="GENIE5 pipeline: a question goes through retrieval, reading, assembly and serving">
                     <div class="flow-node"><strong>Question</strong><span>disease and genes</span></div>
                     <span class="flow-arrow" aria-hidden="true"></span>
@@ -99,13 +105,6 @@
                     <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-node"><strong>Serve</strong><span>web app, GraphML, Cytoscape</span></div>
                 </div>
-                <ul class="plain">
-                    <li><span class="built-label">Finding papers</span><span>Searches PubTator3 and Europe PMC, keeps the sentences that name two of the genes, and assembles one network per disease or cell line.</span></li>
-                    <li><span class="built-label">Reading them</span><span>A BiomedBERT model reads every sentence, and a small open-weight language model (Qwen, 4B) settles the pairs it is unsure about. It all runs on one 8 GB laptop GPU.</span></li>
-                    <li><span class="built-label">Evidence</span><span>Every link keeps its sentences and PubMed links, and a tier says how well its sign is backed. Networks export to GraphML and Cytoscape.</span></li>
-                    <li><span class="built-label">Testing</span><span>Benchmark rules are written down before each run. Signs were compared with INDRA on three rounds of new queries.</span></li>
-                    <li><span class="built-label">Platform</span><span>A FastAPI service and Celery workers with PostgreSQL and Redis, run with Docker Compose. The web app is React and TypeScript with Cytoscape.js.</span></li>
-                </ul>
             </div>
         </section>
 
@@ -124,9 +123,15 @@
             <p class="note">Screens shown with demo data.</p>
             <div class="built">
                 <div class="built-head">
-                    <h3>How it's built</h3>
+                    <h3>What it does</h3>
                     <button class="btn-secondary" type="button" data-open="sheet-leafms">See the diagrams</button>
                 </div>
+                <ul class="plain">
+                    <li><span class="built-label">Replaces email threads for paper reviews</span><span>A lab runs its paper reviews in one place, from choosing reviewers to the final submission.</span></li>
+                    <li><span class="built-label">Keeps everyone on time</span><span>Deadlines, reminders and extension requests are tracked, and emails go out automatically.</span></li>
+                    <li><span class="built-label">Checks a paper before it goes out</span><span>AI checks for anonymity and formatting problems, and suggests where to submit.</span></li>
+                    <li><span class="built-label">Everyone sees their own part</span><span>Coordinators manage the lab; authors and reviewers see only the papers and reviews assigned to them.</span></li>
+                </ul>
                 <div class="flow" role="img" aria-label="LeafMS architecture: React web app talks to a Spring Boot API, which stores data in PostgreSQL and calls Google Gemini for AI checks">
                     <div class="flow-node"><strong>React web app</strong><span>Vite, Tailwind</span></div>
                     <span class="flow-arrow" aria-hidden="true"></span>
@@ -134,12 +139,6 @@
                     <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-node"><strong>PostgreSQL</strong><span>Spring Data JPA</span></div>
                 </div>
-                <ul class="plain">
-                    <li><span class="built-label">Accounts</span><span>Spring Security with JWT login, BCrypt-hashed passwords and emailed verification codes.</span></li>
-                    <li><span class="built-label">Data</span><span>Spring Data JPA and Hibernate on PostgreSQL, with H2 for development and tests.</span></li>
-                    <li><span class="built-label">AI checks</span><span>Spring AI with Google Gemini runs anonymity checks, pre-checks and venue suggestions on uploaded papers, read with Apache Tika and PDFBox.</span></li>
-                    <li><span class="built-label">Frontend and deployment</span><span>React 18 and TypeScript with Vite, Tailwind and Radix UI. The backend ships as a Docker image on Railway.</span></li>
-                </ul>
             </div>
         </section>
 
