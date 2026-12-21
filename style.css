@@ -141,7 +141,8 @@ h1 {
 
 .lead {
     margin: 16px auto 32px;
-    max-width: 52ch;
+    max-width: 56ch;
+    text-wrap: balance;
     font-size: clamp(1.1875rem, 2.2vw, 1.5rem);
     line-height: 1.45;
     color: var(--ink-2);
