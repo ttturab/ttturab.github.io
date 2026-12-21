@@ -4,149 +4,611 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ömer Turab Memiş - Portfolio</title>
+    <meta name="description" content="Computer Science student at Bilkent University. I build mobile apps and the backends behind them.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">Ömer Turab Memiş</div>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="nav-name" href="#top">Ömer Turab Memiş</a>
+            <nav aria-label="Sections">
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
             </nav>
         </div>
     </header>
 
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <img src="profile.jpg" alt="Ömer Turab Memiş" class="profile-pic">
-                <h1>Ömer Turab Memiş</h1>
-                <p>Computer Science student at Bilkent University</p>
-                <a href="cv.pdf" target="_blank" class="btn">View my CV</a>
+    <main id="top">
+        <section class="hero">
+            <img src="img/profile.jpg" alt="Ömer Turab Memiş" class="avatar" width="112" height="112">
+            <h1>Ömer Turab Memiş</h1>
+            <p class="lead">Third-year Computer Science student at Bilkent University.<br>I build mobile apps and the backends behind them.</p>
+            <div class="actions">
+                <a class="btn" href="cv.pdf" target="_blank" rel="noopener">View my CV</a>
+                <a class="link-more" href="#contact">Contact</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="section-dark">
-        <div class="container">
-            <h2>About</h2>
-            <p>I'm a third-year Computer Science student at Bilkent University. I like taking an idea all the way to something people can use, and I enjoy problems that take a while to crack.</p>
-            <p>Right now I build mobile apps and the backends behind them. I'm open to new projects and roles where I can work with a team.</p>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            
-            <div class="project-item">
-                <div class="project-gallery">
-                    <img src="img/myfarmtsm/ana-sayfa.jpg" alt="MyFarmTSM ana sayfa" class="gallery-img" loading="lazy">
-                    <img src="img/myfarmtsm/saglik.jpg" alt="MyFarmTSM sağlık" class="gallery-img" loading="lazy">
-                    <img src="img/myfarmtsm/krediler.jpg" alt="MyFarmTSM krediler" class="gallery-img" loading="lazy">
-                    <img src="img/myfarmtsm/piyasa-grafik.jpg" alt="MyFarmTSM piyasa grafiği" class="gallery-img" loading="lazy">
+        <section id="work" class="band">
+            <div class="band-head">
+                <img class="app-icon" src="img/myfarmtsm/icon.png" alt="" width="72" height="72">
+                <h2>MyFarmTSM</h2>
+                <p class="band-lead">I built this app for my father's cattle farm. It tracks each animal's health and weight, the farm's expenses and loans, feed stock, and daily beef and feed prices.</p>
+                <p class="stack">Flutter · Node.js · Express · PostgreSQL</p>
+                <a class="link-more" href="https://myfarmtsm-api.onrender.com/" target="_blank" rel="noopener">Visit the website</a>
+            </div>
+            <div class="phones" role="list">
+                <figure role="listitem"><img src="img/myfarmtsm/ana-sayfa.jpg" alt="MyFarmTSM home screen with weather, beef price and herd count" width="600" height="1304" loading="lazy"><figcaption>Home</figcaption></figure>
+                <figure role="listitem"><img src="img/myfarmtsm/saglik.jpg" alt="MyFarmTSM health screen" width="600" height="1304" loading="lazy"><figcaption>Health</figcaption></figure>
+                <figure role="listitem"><img src="img/myfarmtsm/krediler.jpg" alt="MyFarmTSM loans screen with upcoming payments" width="600" height="1304" loading="lazy"><figcaption>Loans</figcaption></figure>
+                <figure role="listitem"><img src="img/myfarmtsm/piyasa-grafik.jpg" alt="MyFarmTSM beef carcass price chart" width="600" height="1304" loading="lazy"><figcaption>Market prices</figcaption></figure>
+            </div>
+            <div class="built">
+                <div class="built-head">
+                    <h3>How it's built</h3>
+                    <button class="btn-secondary" type="button" data-open="sheet-myfarmtsm">See the diagrams</button>
                 </div>
-                
-                <div class="project-info">
-                    <h3>MyFarmTSM: livestock management</h3>
-                    <p class="project-tech"><em>Flutter, Node.js, Express, PostgreSQL</em></p>
-                    
-                    <p>I built this app for my father's cattle farm. It tracks each animal's health and weight, the farm's expenses and loans, feed stock, and daily beef and feed prices.</p>
+                <div class="flow" role="img" aria-label="MyFarmTSM architecture: Flutter app with an offline queue talks to a Node.js and Express API on Render, which stores data in PostgreSQL on Neon">
+                    <div class="flow-node"><strong>Flutter app</strong><span>on the phone, with an offline queue</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>REST API</strong><span>Node.js, Express on Render</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>PostgreSQL</strong><span>Neon</span></div>
+                </div>
+                <ul class="plain">
+                    <li><span class="built-label">Works offline</span><span>Weights, treatments, sick and recovered animals, and chores are saved on the phone and sent when the connection returns. A change the server refuses is kept for review, not lost.</span></li>
+                    <li><span class="built-label">Farms and roles</span><span>One account can work on several farms. Every request is scoped to one farm, and each screen shows only the actions the user's role allows.</span></li>
+                    <li><span class="built-label">Feed stock</span><span>Feed is tracked in purchase lots and used oldest first (FIFO). A daily feed ledger books what each ration consumed.</span></li>
+                    <li><span class="built-label">Money</span><span>Amounts are stored as whole kuruş, never as floating-point numbers.</span></li>
+                    <li><span class="built-label">Quality and hosting</span><span>CI runs type checks, linting, tests with coverage floors and a duplication limit on every push. It deploys to Render with a Neon PostgreSQL database.</span></li>
+                </ul>
+            </div>
+        </section>
 
-                    <div class="mini-features">
-                        <div class="mini-card">
-                            <i class="fas fa-chart-pie"></i>
-                            <span>Expenses and loans</span>
-                        </div>
-                        <div class="mini-card">
-                            <i class="fas fa-stethoscope"></i>
-                            <span>Health records</span>
-                        </div>
-                        <div class="mini-card">
-                            <i class="fas fa-warehouse"></i>
-                            <span>Feed stock</span>
-                        </div>
+        <section class="showcase">
+            <div class="band-head">
+                <img class="app-icon" src="img/genie5/icon.svg" alt="" width="72" height="72">
+                <h2>GENIE5</h2>
+                <p class="band-lead">Builds gene regulatory networks from the scientific literature. Ask about a disease and a list of genes, and it returns a network where every link shows the sentence and PubMed paper behind it. A senior design project (CS491/492) by a team of five.</p>
+                <p class="stack">Python · FastAPI · Celery · PostgreSQL · React · TypeScript</p>
+                <a class="link-more" href="https://twin-pathways.github.io" target="_blank" rel="noopener">Visit the website</a>
+            </div>
+            <div class="screens">
+                <figure><img src="img/genie5/network.jpg" alt="GENIE5 network of 93 genes for non-small cell lung cancer, with links colored by activation and repression" width="1600" height="1000" loading="lazy"><figcaption>A network for non-small cell lung cancer</figcaption></figure>
+                <figure><img src="img/genie5/evidence.jpg" alt="GENIE5 link detail showing the sentence and PubMed paper behind PTPN11 repressing JAK2" width="1600" height="900" loading="lazy"><figcaption>The sentence behind a link</figcaption></figure>
+            </div>
+            <div class="built">
+                <div class="built-head">
+                    <h3>How it's built</h3>
+                    <button class="btn-secondary" type="button" data-open="sheet-genie5">See the diagrams</button>
+                </div>
+                <div class="flow" role="img" aria-label="GENIE5 pipeline: a question goes through retrieval, reading, assembly and serving">
+                    <div class="flow-node"><strong>Question</strong><span>disease and genes</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>Retrieve</strong><span>PubTator3, Europe PMC</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>Read</strong><span>BiomedBERT, Qwen 4B</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>Assemble</strong><span>one network per context</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>Serve</strong><span>web app, GraphML, Cytoscape</span></div>
+                </div>
+                <ul class="plain">
+                    <li><span class="built-label">Finding papers</span><span>Searches PubTator3 and Europe PMC, keeps the sentences that name two of the genes, and assembles one network per disease or cell line.</span></li>
+                    <li><span class="built-label">Reading them</span><span>A BiomedBERT model reads every sentence, and a small open-weight language model (Qwen, 4B) settles the pairs it is unsure about. It all runs on one 8 GB laptop GPU.</span></li>
+                    <li><span class="built-label">Evidence</span><span>Every link keeps its sentences and PubMed links, and a tier says how well its sign is backed. Networks export to GraphML and Cytoscape.</span></li>
+                    <li><span class="built-label">Testing</span><span>Benchmark rules are written down before each run. Signs were compared with INDRA on three rounds of new queries.</span></li>
+                    <li><span class="built-label">Platform</span><span>A FastAPI service and Celery workers with PostgreSQL and Redis, run with Docker Compose. The web app is React and TypeScript with Cytoscape.js.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="showcase alt">
+            <div class="band-head">
+                <span class="app-icon app-icon-tile"><img src="img/leafms/logo.svg" alt="" width="44" height="44"></span>
+                <h2>LeafMS</h2>
+                <p class="band-lead">A lab management system for coordinating academic paper reviews. Coordinators create labs, assign reviewers and track deadlines and extension requests in one place. Built by a team of six for Bilkent's CS319 course.</p>
+                <p class="stack">Java · Spring Boot · React · TypeScript · PostgreSQL</p>
+                <a class="link-more" href="https://youtu.be/UkBODtIaGvk" target="_blank" rel="noopener">Watch the demo</a>
+            </div>
+            <div class="screens">
+                <figure><img src="img/leafms/dashboard.jpg" alt="LeafMS coordinator dashboard with paper tracking and reviewer workload" width="1600" height="1000" loading="lazy"><figcaption>Coordinator dashboard</figcaption></figure>
+                <figure><img src="img/leafms/papers.jpg" alt="LeafMS list of all papers with authors, venue and status" width="1600" height="1000" loading="lazy"><figcaption>All papers</figcaption></figure>
+            </div>
+            <p class="note">Screens shown with demo data.</p>
+            <div class="built">
+                <div class="built-head">
+                    <h3>How it's built</h3>
+                    <button class="btn-secondary" type="button" data-open="sheet-leafms">See the diagrams</button>
+                </div>
+                <div class="flow" role="img" aria-label="LeafMS architecture: React web app talks to a Spring Boot API, which stores data in PostgreSQL and calls Google Gemini for AI checks">
+                    <div class="flow-node"><strong>React web app</strong><span>Vite, Tailwind</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>Spring Boot API</strong><span>JWT, Gemini for AI checks</span></div>
+                    <span class="flow-arrow" aria-hidden="true"></span>
+                    <div class="flow-node"><strong>PostgreSQL</strong><span>Spring Data JPA</span></div>
+                </div>
+                <ul class="plain">
+                    <li><span class="built-label">Accounts</span><span>Spring Security with JWT login, BCrypt-hashed passwords and emailed verification codes.</span></li>
+                    <li><span class="built-label">Data</span><span>Spring Data JPA and Hibernate on PostgreSQL, with H2 for development and tests.</span></li>
+                    <li><span class="built-label">AI checks</span><span>Spring AI with Google Gemini runs anonymity checks, pre-checks and venue suggestions on uploaded papers, read with Apache Tika and PDFBox.</span></li>
+                    <li><span class="built-label">Frontend and deployment</span><span>React 18 and TypeScript with Vite, Tailwind and Radix UI. The backend ships as a Docker image on Railway.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills" class="project">
+            <div class="split">
+                <h2>Skills</h2>
+                <div class="skills">
+                    <div>
+                        <h3>Programming languages</h3>
+                        <ul class="plain">
+                            <li>Java</li>
+                            <li>Dart</li>
+                            <li>TypeScript</li>
+                            <li>Python</li>
+                            <li>C++</li>
+                            <li>MySQL</li>
+                            <li>SystemVerilog</li>
+                        </ul>
                     </div>
-    
-                    <a href="https://github.com/ttturab/MyFarmTSM" target="_blank" class="btn-project">View on GitHub <i class="fab fa-github"></i></a>
+                    <div>
+                        <h3>Frameworks and tools</h3>
+                        <ul class="plain">
+                            <li>Flutter</li>
+                            <li>Node.js, Express</li>
+                            <li>Spring Boot, FastAPI</li>
+                            <li>React</li>
+                            <li>PostgreSQL</li>
+                            <li>Git, GitHub</li>
+                            <li>VS Code, IntelliJ, CLion</li>
+                            <li>Android Studio, Vivado</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Languages</h3>
+                        <ul class="plain">
+                            <li>Turkish (native)</li>
+                            <li>English (professional working)</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="project-item">
-                <div class="project-info">
-                    <h3>FootBil: football pitch reservations</h3>
-                    <p class="project-tech"><em>Java, GUI, OOP</em></p>
-                    <p>A desktop app for Bilkent students to book indoor football pitches and organize matches.</p>
-                    <ul>
-                        <li>Reserve a pitch and mark who is coming to a match.</li>
-                        <li>An AppController class manages user sessions.</li>
-                        <li>Add friends and message them.</li>
-                    </ul>
-                    <a href="https://github.com/ttturab/FootBil" target="_blank" class="btn-project">View on GitHub <i class="fab fa-github"></i></a>
-                </div>
+        <section class="project">
+            <div class="split">
+                <h2>Certificates</h2>
+                <ul class="plain certs">
+                    <li>
+                        <span class="cert-title">.NET Boot Camp</span>
+                        <span>Commencis Tech Academy · October 20 to December 17, 2026 · Certificate of participation</span>
+                    </li>
+                </ul>
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <section id="skills" class="section-dark">
-        <div class="container">
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                <div>
-                    <h3>Programming languages</h3>
-                    <ul>
-                        <li>Java</li>
-                        <li>C++</li>
-                        <li>MySQL</li>
-                        <li>System Verilog</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Tools</h3>
-                    <ul>
-                        <li>Git, GitHub</li>
-                        <li>VS Code, IntelliJ</li>
-                        <li>Android Studio, Vivado</li>
-                        <li>CLion</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Languages</h3>
-                    <ul>
-                        <li>Turkish (Native)</li>
-                        <li>English (professional working)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
+        <section id="contact" class="contact">
             <h2>Contact</h2>
-            <p>Email or LinkedIn is the best way to reach me.</p>
-            <div class="contact-info">
-                <p><i class="fas fa-phone"></i> +90 544 975 59 06</p>
-                <p><i class="fas fa-envelope"></i> <a href="mailto:turab.memis@ug.bilkent.edu.tr">turab.memis@ug.bilkent.edu.tr</a></p>
-                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/omerturabmemis/" target="_blank">linkedin.com/in/omerturabmemis</a></p>
-                <p><i class="fab fa-github"></i> <a href="https://github.com/ttturab" target="_blank">github.com/ttturab</a></p>
-            </div>
+            <p class="band-lead">I like taking an idea all the way to something people can use, and I enjoy problems that take a while to crack. I'm open to new projects and roles where I can work with a team. Email or LinkedIn is the best way to reach me.</p>
+            <a class="email" href="mailto:turab.memis@ug.bilkent.edu.tr">turab.memis@ug.bilkent.edu.tr</a>
+            <p class="contact-links">
+                <a class="link-more" href="https://www.linkedin.com/in/omerturabmemis/" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="link-more" href="https://github.com/ttturab" target="_blank" rel="noopener">GitHub</a>
+            </p>
+        </section>
+    </main>
+
+    <dialog class="sheet" id="sheet-myfarmtsm" aria-labelledby="sheet-myfarmtsm-title">
+        <div class="sheet-head">
+            <h2 id="sheet-myfarmtsm-title">How MyFarmTSM works inside</h2>
+            <button class="sheet-close" type="button" data-close aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
-    </section>
+        <div class="sheet-body">
+            <div class="sheet-tabs" role="tablist" aria-label="Diagrams">
+                <button type="button" role="tab" aria-selected="true" aria-controls="panel-mft-sys" id="tab-mft-sys">System design</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-mft-sync" id="tab-mft-sync" tabindex="-1">Offline sync</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-mft-req" id="tab-mft-req" tabindex="-1">Request lifecycle</button>
+            </div>
+            <section class="sheet-panel" role="tabpanel" id="panel-mft-sys" aria-labelledby="tab-mft-sys">
+                <p class="sheet-caption">The pieces and how they talk. The phone keeps working without a connection; the server is the one source of truth.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 430" role="img" aria-labelledby="mft-sys-title mft-sys-desc">
+                        <title id="mft-sys-title">MyFarmTSM system design</title>
+                        <desc id="mft-sys-desc">The Flutter app on the phone keeps a SQLite cache and offline queue and calls the REST API over HTTPS with a JWT and an X-Farm-Id header. The API runs Node.js and Express on Render and stores data in PostgreSQL on Neon. It reads price pages from Turkish commodity exchanges. The app gets weather from Open-Meteo. The app and the API report errors to Sentry. GitHub Actions runs the checks and then triggers the deploy on Render.</desc>
+                        <defs><marker id="mft-sys-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="mft-sys-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="mft-sys-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="grp"><rect x="20" y="30" width="250" height="270" rx="18"/><text x="34" y="50" class="grp-lbl">Phone</text></g>
+                        <g class="st "><rect x="40" y="66" width="210" height="72" rx="14"/><text x="145.0" y="99.0" class="st-t">Flutter app</text><text x="145.0" y="119.0" class="st-s">iOS and Android</text></g>
+                        <g class="st "><rect x="40" y="206" width="210" height="72" rx="14"/><text x="145.0" y="239.0" class="st-t">SQLite</text><text x="145.0" y="259.0" class="st-s">cache and offline queue</text></g>
+                        <path d="M145 138 L145 204" class="st-edge" fill="none" marker-end="url(#mft-sys-arrow)"/>
+                        <g class="grp"><rect x="325" y="30" width="250" height="270" rx="18"/><text x="339" y="50" class="grp-lbl">Render</text></g>
+                        <g class="st "><rect x="345" y="66" width="210" height="72" rx="14"/><text x="450.0" y="99.0" class="st-t">REST API</text><text x="450.0" y="119.0" class="st-s">Node.js · Express</text></g>
+                        <g class="st "><rect x="345" y="206" width="210" height="72" rx="14"/><text x="450.0" y="239.0" class="st-t">Price reader</text><text x="450.0" y="259.0" class="st-s">part of the API</text></g>
+                        <path d="M450 138 L450 204" class="st-edge" fill="none" marker-end="url(#mft-sys-arrow)"/>
+                        <path d="M250 102 L343 102" class="st-edge" fill="none" marker-end="url(#mft-sys-arrow)"/>
+                        <text x="296" y="80" class="st-lbl" text-anchor="middle">HTTPS · JWT</text>
+                        <text x="296" y="95" class="st-lbl" text-anchor="middle">X-Farm-Id</text>
+                        <g class="st "><rect x="640" y="66" width="220" height="72" rx="14"/><text x="750.0" y="99.0" class="st-t">PostgreSQL</text><text x="750.0" y="119.0" class="st-s">Neon</text></g>
+                        <path d="M555 102 L638 102" class="st-edge" fill="none" marker-end="url(#mft-sys-arrow)"/>
+                        <text x="597" y="92" class="st-lbl" text-anchor="middle">SQL</text>
+                        <g class="st "><rect x="640" y="206" width="220" height="72" rx="14"/><text x="750.0" y="239.0" class="st-t">Commodity exchanges</text><text x="750.0" y="259.0" class="st-s">Turkish price pages</text></g>
+                        <path d="M555 242 L638 242" class="st-edge muted" fill="none" marker-end="url(#mft-sys-arrow-m)"/>
+                        <text x="597" y="232" class="st-lbl" text-anchor="middle">HTTPS</text>
+                        <g class="st ext"><rect x="40" y="340" width="210" height="66" rx="14"/><text x="145.0" y="370.0" class="st-t">Open-Meteo</text><text x="145.0" y="390.0" class="st-s">weather</text></g>
+                        <path d="M145 300 L145 338" class="st-edge muted" fill="none" marker-end="url(#mft-sys-arrow-m)"/>
+                        <g class="st ext"><rect x="345" y="340" width="210" height="66" rx="14"/><text x="450.0" y="370.0" class="st-t">Sentry</text><text x="450.0" y="390.0" class="st-s">errors from app and API</text></g>
+                        <path d="M450 300 L450 338" class="st-edge muted" fill="none" marker-end="url(#mft-sys-arrow-m)"/>
+                        <g class="st ext"><rect x="640" y="340" width="220" height="66" rx="14"/><text x="750.0" y="370.0" class="st-t">GitHub Actions</text><text x="750.0" y="390.0" class="st-s">checks, then deploy</text></g>
+                        <path d="M640 352 L577 290" class="st-edge muted" fill="none" marker-end="url(#mft-sys-arrow-m)"/>
+                        <text x="632" y="316" class="st-lbl" text-anchor="end">deploy</text>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-mft-sync" aria-labelledby="tab-mft-sync" hidden>
+                <p class="sheet-caption">State diagram: the life of one change made on the phone, for example a weight. It waits in a queue until it can be sent, and its idempotency key means sending it twice never saves it twice.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 380" role="img" aria-labelledby="sync-title sync-desc">
+                        <title id="sync-title">Offline sync, as a state diagram</title>
+                        <desc id="sync-desc">A change made on the phone is saved to a local queue with an idempotency key. When the connection returns it is sent, oldest first. If the server saves it, it leaves the queue. If the server rejects it with a 4xx error, it is kept in failed_mutations and the user is told. On a 5xx error, a timeout or no connection it waits and is sent again after 30 seconds, then 60, then 120.</desc>
+                        <defs>
+                            <marker id="st-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker>
+                        </defs>
+                        <circle cx="14" cy="92" r="7" class="st-start"/>
+                        <line x1="21" y1="92" x2="34" y2="92" class="st-edge" marker-end="url(#st-head)"/>
+                        <g class="st ">
+                            <rect x="40" y="50" width="210" height="84" rx="14"/>
+                            <text x="145" y="82" class="st-t">In the queue</text>
+                            <text x="145" y="102" class="st-s">saved on the phone, with</text>
+                            <text x="145" y="119" class="st-s">an idempotency key</text>
+                        </g>
+                        <g class="st ">
+                            <rect x="335" y="50" width="210" height="84" rx="14"/>
+                            <text x="440" y="82" class="st-t">Sending</text>
+                            <text x="440" y="102" class="st-s">oldest first, with an</text>
+                            <text x="440" y="119" class="st-s">Idempotency-Key header</text>
+                        </g>
+                        <g class="st ok">
+                            <rect x="630" y="50" width="210" height="84" rx="14"/>
+                            <text x="735" y="82" class="st-t">Saved on the server</text>
+                            <text x="735" y="102" class="st-s">the server runs each key once,</text>
+                            <text x="735" y="119" class="st-s">then it leaves the queue</text>
+                        </g>
+                        <g class="st wait">
+                            <rect x="335" y="260" width="210" height="84" rx="14"/>
+                            <text x="440" y="292" class="st-t">Waiting to retry</text>
+                            <text x="440" y="312" class="st-s">after 30 s, then 60 s, 120 s …</text>
+                        </g>
+                        <g class="st bad">
+                            <rect x="630" y="260" width="210" height="84" rx="14"/>
+                            <text x="735" y="292" class="st-t">Rejected</text>
+                            <text x="735" y="312" class="st-s">kept in failed_mutations,</text>
+                            <text x="735" y="329" class="st-s">and the user is told</text>
+                        </g>
+                        <line x1="250" y1="92" x2="329" y2="92" class="st-edge" marker-end="url(#st-head)"/>
+                        <text x="290" y="72" class="st-lbl" text-anchor="middle">connection</text><text x="290" y="86" class="st-lbl" text-anchor="middle">returns</text>
+                        <line x1="545" y1="92" x2="624" y2="92" class="st-edge" marker-end="url(#st-head)"/>
+                        <text x="585" y="82" class="st-lbl" text-anchor="middle">2xx</text>
+                        <line x1="545" y1="126" x2="640" y2="256" class="st-edge" marker-end="url(#st-head)"/>
+                        <text x="604" y="190" class="st-lbl" text-anchor="start">4xx</text>
+                        <line x1="405" y1="134" x2="405" y2="254" class="st-edge" marker-end="url(#st-head)"/>
+                        <text x="395" y="190" class="st-lbl" text-anchor="end">5xx, timeout</text><text x="395" y="205" class="st-lbl" text-anchor="end">or offline</text>
+                        <line x1="475" y1="260" x2="475" y2="140" class="st-edge" marker-end="url(#st-head)"/>
+                        <text x="485" y="198" class="st-lbl" text-anchor="start">timer fires</text>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-mft-req" aria-labelledby="tab-mft-req" hidden>
+                <p class="sheet-caption">What one API call passes through, in order, from the moment it arrives to the database.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 470" role="img" aria-labelledby="mft-req-title mft-req-desc">
+                        <title id="mft-req-title">MyFarmTSM request lifecycle</title>
+                        <desc id="mft-req-desc">One API request passes through rate limits, then authentication, which checks the JWT and its token version and picks the farm from the X-Farm-Id header. Then the idempotency check, where a repeated key gets the first answer back. Then the route's permission policy and validation with a zod schema. Then the service with its business rules and the repository, where all SQL is scoped by farm, and PostgreSQL. Any step can throw an error, which the error handler turns into JSON with a code.</desc>
+                        <defs><marker id="mft-req-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="mft-req-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="mft-req-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st "><rect x="20" y="30" width="190" height="84" rx="14"/><text x="115.0" y="69.0" class="st-t">Request</text><text x="115.0" y="89.0" class="st-s">HTTPS, JSON body</text></g>
+                        <g class="st "><rect x="243" y="30" width="190" height="84" rx="14"/><text x="338.0" y="61.0" class="st-t">Rate limits</text><text x="338.0" y="81.0" class="st-s">per IP, per user,</text><text x="338.0" y="97.0" class="st-s">per write</text></g>
+                        <path d="M210 72 L241 72" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="466" y="30" width="190" height="84" rx="14"/><text x="561.0" y="61.0" class="st-t">Auth</text><text x="561.0" y="81.0" class="st-s">JWT and token version,</text><text x="561.0" y="97.0" class="st-s">farm from X-Farm-Id</text></g>
+                        <path d="M433 72 L464 72" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="689" y="30" width="190" height="84" rx="14"/><text x="784.0" y="61.0" class="st-t">Idempotency</text><text x="784.0" y="81.0" class="st-s">a repeated key gets</text><text x="784.0" y="97.0" class="st-s">the first answer</text></g>
+                        <path d="M656 72 L687 72" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="689" y="190" width="190" height="84" rx="14"/><text x="784.0" y="229.0" class="st-t">Permission</text><text x="784.0" y="249.0" class="st-s">the route's policy</text></g>
+                        <g class="st "><rect x="466" y="190" width="190" height="84" rx="14"/><text x="561.0" y="221.0" class="st-t">Validation</text><text x="561.0" y="241.0" class="st-s">zod schema, also</text><text x="561.0" y="257.0" class="st-s">the OpenAPI body</text></g>
+                        <path d="M689 232 L658 232" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="243" y="190" width="190" height="84" rx="14"/><text x="338.0" y="221.0" class="st-t">Service</text><text x="338.0" y="241.0" class="st-s">business rules,</text><text x="338.0" y="257.0" class="st-s">pure and unit-tested</text></g>
+                        <path d="M466 232 L435 232" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="20" y="190" width="190" height="84" rx="14"/><text x="115.0" y="221.0" class="st-t">Repository</text><text x="115.0" y="241.0" class="st-s">all SQL, scoped</text><text x="115.0" y="257.0" class="st-s">by farmId</text></g>
+                        <path d="M243 232 L212 232" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <path d="M784 114 L784 188" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st "><rect x="20" y="350" width="190" height="84" rx="14"/><text x="115.0" y="389.0" class="st-t">PostgreSQL</text><text x="115.0" y="409.0" class="st-s">inside withTransaction</text></g>
+                        <path d="M115 274 L115 348" class="st-edge" fill="none" marker-end="url(#mft-req-arrow)"/>
+                        <g class="st bad"><rect x="466" y="350" width="413" height="84" rx="14"/><text x="672.5" y="381.0" class="st-t">Error handler</text><text x="672.5" y="401.0" class="st-s">any step can throw an AppError;</text><text x="672.5" y="417.0" class="st-s">the answer is JSON with a code</text></g>
+                    </svg>
+                </div>
+            </section>
+        </div>
+    </dialog>
+    <dialog class="sheet" id="sheet-genie5" aria-labelledby="sheet-genie5-title">
+        <div class="sheet-head">
+            <h2 id="sheet-genie5-title">How GENIE5 works inside</h2>
+            <button class="sheet-close" type="button" data-close aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="sheet-body">
+            <div class="sheet-tabs" role="tablist" aria-label="Diagrams">
+                <button type="button" role="tab" aria-selected="true" aria-controls="panel-g5-sys" id="tab-g5-sys">System design</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-g5-flow" id="tab-g5-flow" tabindex="-1">Data flow</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-g5-dec" id="tab-g5-dec" tabindex="-1">Deciding a link</button>
+            </div>
+            <section class="sheet-panel" role="tabpanel" id="panel-g5-sys" aria-labelledby="tab-g5-sys">
+                <p class="sheet-caption">Long runs go to a queue, so the web app stays fast while workers read papers on the GPU.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 430" role="img" aria-labelledby="g5-sys-title g5-sys-desc">
+                        <title id="g5-sys-title">GENIE5 system design</title>
+                        <desc id="g5-sys-desc">The React web app calls a FastAPI service. The API queues runs in Redis, and Celery workers pick them up and run the pipeline. Results go to PostgreSQL, which the API reads. Workers call the public sources PubTator3, Europe PMC and HGNC, and a GPU that runs the BiomedBERT reader and a Qwen 4B model through Ollama or vLLM. The API serves exports for GraphML, Cytoscape and CRNA.</desc>
+                        <defs><marker id="g5-sys-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="g5-sys-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="g5-sys-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st "><rect x="20" y="60" width="190" height="76" rx="14"/><text x="115.0" y="95.0" class="st-t">Web app</text><text x="115.0" y="115.0" class="st-s">React · Cytoscape.js</text></g>
+                        <g class="st "><rect x="265" y="60" width="190" height="76" rx="14"/><text x="360.0" y="95.0" class="st-t">API</text><text x="360.0" y="115.0" class="st-s">FastAPI</text></g>
+                        <g class="st "><rect x="510" y="60" width="170" height="76" rx="14"/><text x="595.0" y="95.0" class="st-t">Redis</text><text x="595.0" y="115.0" class="st-s">job queue</text></g>
+                        <g class="st "><rect x="510" y="230" width="170" height="76" rx="14"/><text x="595.0" y="265.0" class="st-t">Workers</text><text x="595.0" y="285.0" class="st-s">Celery, run the pipeline</text></g>
+                        <g class="st "><rect x="265" y="230" width="190" height="76" rx="14"/><text x="360.0" y="265.0" class="st-t">PostgreSQL</text><text x="360.0" y="285.0" class="st-s">runs and results</text></g>
+                        <g class="st ext"><rect x="20" y="230" width="190" height="76" rx="14"/><text x="115.0" y="257.0" class="st-t">Exports</text><text x="115.0" y="277.0" class="st-s">GraphML · Cytoscape</text><text x="115.0" y="293.0" class="st-s">CRNA input</text></g>
+                        <path d="M210 98 L263 98" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                        <text x="237" y="88" class="st-lbl" text-anchor="middle">HTTP</text>
+                        <path d="M455 98 L508 98" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                        <text x="482" y="88" class="st-lbl" text-anchor="middle">queue</text>
+                        <path d="M595 136 L595 228" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                        <text x="605" y="186" class="st-lbl" text-anchor="start">pick up</text>
+                        <path d="M510 268 L457 268" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                        <text x="483" y="258" class="st-lbl" text-anchor="middle">results</text>
+                        <path d="M360 136 L360 228" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                        <text x="350" y="186" class="st-lbl" text-anchor="end">read</text>
+                        <path d="M265 268 L212 268" class="st-edge muted" fill="none" marker-end="url(#g5-sys-arrow-m)"/>
+                        <g class="grp"><rect x="720" y="20" width="150" height="190" rx="18"/><text x="734" y="40" class="grp-lbl">Public sources</text></g>
+                        <g class="st ext"><rect x="732" y="46" width="126" height="44" rx="14"/><text x="795.0" y="73.0" class="st-t">PubTator3</text></g>
+                        <g class="st ext"><rect x="732" y="98" width="126" height="44" rx="14"/><text x="795.0" y="125.0" class="st-t">Europe PMC</text></g>
+                        <g class="st ext"><rect x="732" y="150" width="126" height="44" rx="14"/><text x="795.0" y="177.0" class="st-t">HGNC</text></g>
+                        <g class="grp"><rect x="720" y="228" width="150" height="190" rx="18"/><text x="734" y="248" class="grp-lbl">8 GB GPU</text></g>
+                        <g class="st "><rect x="732" y="256" width="126" height="64" rx="14"/><text x="795.0" y="285.0" class="st-t">BiomedBERT</text><text x="795.0" y="305.0" class="st-s">reader</text></g>
+                        <g class="st "><rect x="732" y="330" width="126" height="76" rx="14"/><text x="795.0" y="365.0" class="st-t">Qwen 4B</text><text x="795.0" y="385.0" class="st-s">Ollama or vLLM</text></g>
+                        <path d="M680 250 L718 160" class="st-edge muted" fill="none" marker-end="url(#g5-sys-arrow-m)"/>
+                        <path d="M680 290 L718 320" class="st-edge" fill="none" marker-end="url(#g5-sys-arrow)"/>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-g5-flow" aria-labelledby="tab-g5-flow" hidden>
+                <p class="sheet-caption">How a question turns into a network, with the numbers from a breast cancer query.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 330" role="img" aria-labelledby="g5-flow-title g5-flow-desc">
+                        <title id="g5-flow-title">GENIE5 data flow, with the breast cancer example</title>
+                        <desc id="g5-flow-desc">A question names a disease and genes, for example breast cancer with 50 genes. HGNC resolves the gene names, which gives 1,225 gene pairs to look for. PubTator3 and Europe PMC return papers that name two of the genes. The sentences that name two of the genes are kept. The reader and the language model read them into signed claims. Assembly builds one network per disease or cell line, and each link gets a tier. The result is served in the web app and as exports.</desc>
+                        <defs><marker id="g5-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="g5-flow-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="g5-flow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st ok"><rect x="20" y="30" width="150" height="84" rx="14"/><text x="95.0" y="69.0" class="st-t">Question</text><text x="95.0" y="89.0" class="st-s">disease and genes</text></g>
+                        <g class="st "><rect x="253" y="30" width="150" height="84" rx="14"/><text x="328.0" y="61.0" class="st-t">Resolve genes</text><text x="328.0" y="81.0" class="st-s">names checked</text><text x="328.0" y="97.0" class="st-s">against HGNC</text></g>
+                        <path d="M170 72 L251 72" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="212" y="62" class="st-lbl" text-anchor="middle">50 genes</text>
+                        <g class="st "><rect x="486" y="30" width="150" height="84" rx="14"/><text x="561.0" y="61.0" class="st-t">Find papers</text><text x="561.0" y="81.0" class="st-s">PubTator3,</text><text x="561.0" y="97.0" class="st-s">Europe PMC</text></g>
+                        <path d="M403 72 L484 72" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="445" y="62" class="st-lbl" text-anchor="middle">1,225 pairs</text>
+                        <g class="st "><rect x="719" y="30" width="150" height="84" rx="14"/><text x="794.0" y="61.0" class="st-t">Pick sentences</text><text x="794.0" y="81.0" class="st-s">each names two</text><text x="794.0" y="97.0" class="st-s">of the genes</text></g>
+                        <path d="M636 72 L717 72" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="678" y="62" class="st-lbl" text-anchor="middle">papers</text>
+                        <path d="M794 114 L794 214" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="804" y="160" class="st-lbl" text-anchor="start">sentences</text>
+                        <g class="st "><rect x="719" y="216" width="150" height="84" rx="14"/><text x="794.0" y="247.0" class="st-t">Read</text><text x="794.0" y="267.0" class="st-s">reader, then LLM</text><text x="794.0" y="283.0" class="st-s">for unsure pairs</text></g>
+                        <g class="st "><rect x="486" y="216" width="150" height="84" rx="14"/><text x="561.0" y="247.0" class="st-t">Assemble</text><text x="561.0" y="267.0" class="st-s">one network per</text><text x="561.0" y="283.0" class="st-s">disease or cell line</text></g>
+                        <path d="M719 258 L638 258" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="677" y="238" class="st-lbl" text-anchor="middle">signed</text>
+                        <text x="677" y="253" class="st-lbl" text-anchor="middle">claims</text>
+                        <g class="st ok"><rect x="253" y="216" width="150" height="84" rx="14"/><text x="328.0" y="247.0" class="st-t">Serve</text><text x="328.0" y="267.0" class="st-s">web app, API,</text><text x="328.0" y="283.0" class="st-s">exports</text></g>
+                        <path d="M486 258 L405 258" class="st-edge" fill="none" marker-end="url(#g5-flow-arrow)"/>
+                        <text x="444" y="238" class="st-lbl" text-anchor="middle">networks,</text>
+                        <text x="444" y="253" class="st-lbl" text-anchor="middle">tiers</text>
+                        <text x="20" y="252" class="st-note" text-anchor="start">Example: breast cancer,</text>
+                        <text x="20" y="267" class="st-note" text-anchor="start">50 genes, two cell lines</text>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-g5-dec" aria-labelledby="tab-g5-dec" hidden>
+                <p class="sheet-caption">Flowchart: how one gene pair gets its sign, and how much that sign can be trusted.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 600" role="img" aria-labelledby="g5-dec-title g5-dec-desc">
+                        <title id="g5-dec-title">How GENIE5 decides one link</title>
+                        <desc id="g5-dec-desc">The BiomedBERT reader reads every sentence for a gene pair. If it is sure, its relation is used. If not, the local Qwen 4B model decides, and its sign is checked by asking again with the genes swapped and by a second model. Then the sign is compared with PubTator3's own relations for the pair. If they lean the same way the link is confirmed. If they lean the other way the sign is withheld and the link is shown as regulates, tier disputed. With no clear lean the link is probable when two or more papers back it, or one-paper.</desc>
+                        <defs><marker id="g5-dec-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="g5-dec-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="g5-dec-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st ok"><rect x="330" y="20" width="220" height="60" rx="14"/><text x="440.0" y="47.0" class="st-t">Sentences for one pair</text><text x="440.0" y="67.0" class="st-s">from the papers found</text></g>
+                        <path d="M440 80 L440 104" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <g class="st "><rect x="330" y="106" width="220" height="64" rx="14"/><text x="440.0" y="135.0" class="st-t">BiomedBERT reader</text><text x="440.0" y="155.0" class="st-s">reads every sentence</text></g>
+                        <path d="M440 170 L440 192" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <g class="dm "><polygon points="440,192 552,232 440,272 328,232"/><text x="440" y="228.5" class="st-t dm-t">Is the reader</text><text x="440" y="244.5" class="st-t dm-t">sure?</text></g>
+                        <g class="st "><rect x="40" y="202" width="200" height="60" rx="14"/><text x="140.0" y="229.0" class="st-t">Use the reader's</text><text x="140.0" y="249.0" class="st-s">relation and sign</text></g>
+                        <path d="M328 232 L242 232" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <text x="285" y="222" class="st-lbl" text-anchor="middle">yes</text>
+                        <g class="st "><rect x="640" y="202" width="220" height="60" rx="14"/><text x="750.0" y="229.0" class="st-t">Qwen 4B decides</text><text x="750.0" y="249.0" class="st-s">local model on the GPU</text></g>
+                        <path d="M552 232 L638 232" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <text x="595" y="222" class="st-lbl" text-anchor="middle">no</text>
+                        <g class="st "><rect x="640" y="286" width="220" height="64" rx="14"/><text x="750.0" y="307.0" class="st-t">Two checks</text><text x="750.0" y="327.0" class="st-s">genes swapped, then</text><text x="750.0" y="343.0" class="st-s">a second model</text></g>
+                        <path d="M750 262 L750 284" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <path d="M140 262 L140 372 L440 372 L440 380" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <path d="M750 350 L750 372 L442 372" class="st-edge" fill="none" />
+                        <g class="dm "><polygon points="440,380 580,420 440,460 300,420"/><text x="440" y="416.5" class="st-t dm-t">PubTator3's own</text><text x="440" y="432.5" class="st-t dm-t">relations lean…</text></g>
+                        <g class="st ok"><rect x="40" y="500" width="200" height="64" rx="14"/><text x="140.0" y="529.0" class="st-t">confirmed</text><text x="140.0" y="549.0" class="st-s">the same way</text></g>
+                        <g class="st wait"><rect x="330" y="500" width="220" height="64" rx="14"/><text x="440.0" y="521.0" class="st-t">probable or one-paper</text><text x="440.0" y="541.0" class="st-s">no clear lean: 2+ papers,</text><text x="440.0" y="557.0" class="st-s">or one</text></g>
+                        <g class="st bad"><rect x="640" y="500" width="220" height="64" rx="14"/><text x="750.0" y="521.0" class="st-t">disputed</text><text x="750.0" y="541.0" class="st-s">sign withheld, shown</text><text x="750.0" y="557.0" class="st-s">as regulates</text></g>
+                        <path d="M300 420 L140 420 L140 498" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <text x="150" y="460" class="st-lbl" text-anchor="start">same way</text>
+                        <path d="M580 420 L750 420 L750 498" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <text x="740" y="460" class="st-lbl" text-anchor="end">other way</text>
+                        <path d="M440 460 L440 498" class="st-edge" fill="none" marker-end="url(#g5-dec-arrow)"/>
+                        <text x="450" y="484" class="st-lbl" text-anchor="start">no clear lean</text>
+                        <text x="440" y="590" class="st-note" text-anchor="middle">Other tiers: context-dependent, phospho-only, reverse-only, no-sentence, unsigned</text>
+                    </svg>
+                </div>
+            </section>
+        </div>
+    </dialog>
+    <dialog class="sheet" id="sheet-leafms" aria-labelledby="sheet-leafms-title">
+        <div class="sheet-head">
+            <h2 id="sheet-leafms-title">How LeafMS works inside</h2>
+            <button class="sheet-close" type="button" data-close aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="sheet-body">
+            <div class="sheet-tabs" role="tablist" aria-label="Diagrams">
+                <button type="button" role="tab" aria-selected="true" aria-controls="panel-lm-sys" id="tab-lm-sys">System design</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-lm-state" id="tab-lm-state" tabindex="-1">A paper's life</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-lm-class" id="tab-lm-class" tabindex="-1">Data model</button>
+            </div>
+            <section class="sheet-panel" role="tabpanel" id="panel-lm-sys" aria-labelledby="tab-lm-sys">
+                <p class="sheet-caption">A React web app and one Spring Boot API, with Supabase for data and files.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 400" role="img" aria-labelledby="lm-sys-title lm-sys-desc">
+                        <title id="lm-sys-title">LeafMS system design</title>
+                        <desc id="lm-sys-desc">The React web app calls the Spring Boot API over HTTPS with a JWT. The API runs as a Docker image on Railway. It stores data in PostgreSQL and paper files in Supabase Storage, calls Google Gemini through Spring AI for the AI checks, and sends email over SMTP for verification codes and notifications.</desc>
+                        <defs><marker id="lm-sys-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="lm-sys-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="lm-sys-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st "><rect x="20" y="150" width="200" height="84" rx="14"/><text x="120.0" y="181.0" class="st-t">React web app</text><text x="120.0" y="201.0" class="st-s">Vite · Tailwind</text><text x="120.0" y="217.0" class="st-s">Radix UI</text></g>
+                        <g class="grp"><rect x="290" y="110" width="260" height="164" rx="18"/><text x="304" y="130" class="grp-lbl">Railway, Docker</text></g>
+                        <g class="st "><rect x="310" y="146" width="220" height="100" rx="14"/><text x="420.0" y="177.0" class="st-t">Spring Boot API</text><text x="420.0" y="197.0" class="st-s">Spring Security, JWT</text><text x="420.0" y="213.0" class="st-s">JPA · Hibernate</text><text x="420.0" y="229.0" class="st-s">Spring AI</text></g>
+                        <path d="M220 192 L308 192" class="st-edge" fill="none" marker-end="url(#lm-sys-arrow)"/>
+                        <text x="264" y="182" class="st-lbl" text-anchor="middle">HTTPS · JWT</text>
+                        <g class="grp"><rect x="620" y="14" width="250" height="188" rx="18"/><text x="634" y="34" class="grp-lbl">Supabase</text></g>
+                        <g class="st "><rect x="640" y="44" width="210" height="64" rx="14"/><text x="745.0" y="73.0" class="st-t">PostgreSQL</text><text x="745.0" y="93.0" class="st-s">users, labs, papers</text></g>
+                        <g class="st "><rect x="640" y="120" width="210" height="64" rx="14"/><text x="745.0" y="149.0" class="st-t">Storage</text><text x="745.0" y="169.0" class="st-s">paper files</text></g>
+                        <g class="st ext"><rect x="640" y="222" width="210" height="64" rx="14"/><text x="745.0" y="251.0" class="st-t">Google Gemini</text><text x="745.0" y="271.0" class="st-s">AI checks</text></g>
+                        <g class="st ext"><rect x="640" y="306" width="210" height="64" rx="14"/><text x="745.0" y="335.0" class="st-t">Email</text><text x="745.0" y="355.0" class="st-s">SMTP: codes, notices</text></g>
+                        <path d="M530 166 L638 76" class="st-edge" fill="none" marker-end="url(#lm-sys-arrow)"/>
+                        <path d="M530 180 L638 152" class="st-edge" fill="none" marker-end="url(#lm-sys-arrow)"/>
+                        <path d="M530 214 L638 254" class="st-edge muted" fill="none" marker-end="url(#lm-sys-arrow-m)"/>
+                        <path d="M530 228 L638 338" class="st-edge muted" fill="none" marker-end="url(#lm-sys-arrow-m)"/>
+                        <text x="584" y="104" class="st-lbl" text-anchor="end">SQL</text>
+                        <text x="588" y="158" class="st-lbl" text-anchor="middle">files</text>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-lm-state" aria-labelledby="tab-lm-state" hidden>
+                <p class="sheet-caption">State diagram: the statuses a paper moves through, and who moves it.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 460" role="img" aria-labelledby="lm-state-title lm-state-desc">
+                        <title id="lm-state-title">A paper's review lifecycle in LeafMS</title>
+                        <desc id="lm-state-desc">A paper starts as submitted. When the coordinator starts a review round it is awaiting reviewers. When a reviewer accepts, it is under review. When the coordinator finishes the round, the review is completed. From there the coordinator can start another round, send it to a venue, which makes it ready for submission, or archive it. Overdue is not stored: it is shown when a reviewer's deadline has passed.</desc>
+                        <defs><marker id="lm-state-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="lm-state-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="lm-state-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <circle cx="16" cy="95" r="7" class="st-start"/>
+                        <path d="M23 95 L36 95" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <g class="st "><rect x="40" y="60" width="200" height="70" rx="14"/><text x="140.0" y="92.0" class="st-t">Submitted</text><text x="140.0" y="112.0" class="st-s">paper created</text></g>
+                        <g class="st "><rect x="340" y="60" width="200" height="70" rx="14"/><text x="440.0" y="92.0" class="st-t">Awaiting reviewers</text><text x="440.0" y="112.0" class="st-s">a round has started</text></g>
+                        <g class="st "><rect x="640" y="60" width="220" height="70" rx="14"/><text x="750.0" y="92.0" class="st-t">Under review</text><text x="750.0" y="112.0" class="st-s">a reviewer accepted</text></g>
+                        <g class="st "><rect x="640" y="220" width="220" height="70" rx="14"/><text x="750.0" y="252.0" class="st-t">Review completed</text><text x="750.0" y="272.0" class="st-s">the round is finished</text></g>
+                        <g class="st ok"><rect x="340" y="370" width="200" height="70" rx="14"/><text x="440.0" y="402.0" class="st-t">Ready for submission</text><text x="440.0" y="422.0" class="st-s">sent to a venue</text></g>
+                        <g class="st "><rect x="640" y="370" width="220" height="70" rx="14"/><text x="750.0" y="402.0" class="st-t">Archived</text><text x="750.0" y="422.0" class="st-s">kept for the record</text></g>
+                        <path d="M240 95 L338 95" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="290" y="75" class="st-lbl" text-anchor="middle">round</text>
+                        <text x="290" y="90" class="st-lbl" text-anchor="middle">starts</text>
+                        <path d="M540 95 L638 95" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="589" y="75" class="st-lbl" text-anchor="middle">reviewer</text>
+                        <text x="589" y="90" class="st-lbl" text-anchor="middle">accepts</text>
+                        <path d="M750 130 L750 218" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="760" y="170" class="st-lbl" text-anchor="start">coordinator</text>
+                        <text x="760" y="185" class="st-lbl" text-anchor="start">finishes the round</text>
+                        <path d="M640 255 L440 255 L440 132" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="450" y="245" class="st-lbl" text-anchor="start">another round</text>
+                        <path d="M690 290 L520 368" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="588" y="318" class="st-lbl" text-anchor="end">send to venue</text>
+                        <path d="M750 290 L750 368" class="st-edge" fill="none" marker-end="url(#lm-state-arrow)"/>
+                        <text x="760" y="334" class="st-lbl" text-anchor="start">archive</text>
+                        <g class="st bad dashed"><rect x="40" y="220" width="240" height="84" rx="14"/><text x="160.0" y="251.0" class="st-t">Overdue</text><text x="160.0" y="271.0" class="st-s">shown, not stored: a</text><text x="160.0" y="287.0" class="st-s">reviewer's deadline passed</text></g>
+                    </svg>
+                </div>
+            </section>
+            <section class="sheet-panel" role="tabpanel" id="panel-lm-class" aria-labelledby="tab-lm-class" hidden>
+                <p class="sheet-caption">Simplified class diagram of the main entities and how many of each relate.</p>
+                <div class="diagram-scroll">
+                    <svg class="diagram" viewBox="0 0 880 600" role="img" aria-labelledby="lm-class-title lm-class-desc">
+                        <title id="lm-class-title">LeafMS data model, as a simplified class diagram</title>
+                        <desc id="lm-class-desc">Coordinator and NonCoordinator both extend User. A coordinator owns labs. A lab has many papers and many members, who are non-coordinators. A paper has authors, files stored in Supabase Storage, and review rounds. A review round has review assignments, each with one reviewer, and each assignment can have one extension request.</desc>
+                        <defs><marker id="lm-class-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="lm-class-arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker><marker id="lm-class-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.2"/></marker></defs>
+                        <g class="st "><rect x="340" y="20" width="200" height="60" rx="14"/><text x="440.0" y="47.0" class="st-t" font-style="italic">User</text><text x="440.0" y="67.0" class="st-s">email, BCrypt password</text></g>
+                        <g class="st "><rect x="60" y="140" width="200" height="56" rx="14"/><text x="160.0" y="173.0" class="st-t">Coordinator</text></g>
+                        <g class="st "><rect x="620" y="140" width="200" height="56" rx="14"/><text x="720.0" y="173.0" class="st-t">NonCoordinator</text></g>
+                        <path d="M160 140 L160 110 L440 110" class="st-edge" fill="none" />
+                        <path d="M720 140 L720 110 L440 110 L440 82" class="st-edge" fill="none" marker-end="url(#lm-class-tri)"/>
+                        <g class="st "><rect x="60" y="280" width="200" height="56" rx="14"/><text x="160.0" y="313.0" class="st-t">Lab</text></g>
+                        <g class="st "><rect x="340" y="280" width="200" height="56" rx="14"/><text x="440.0" y="305.0" class="st-t">Paper</text><text x="440.0" y="325.0" class="st-s">title, venue, status</text></g>
+                        <g class="st "><rect x="60" y="420" width="200" height="56" rx="14"/><text x="160.0" y="445.0" class="st-t">PaperFile</text><text x="160.0" y="465.0" class="st-s">bytes in Supabase Storage</text></g>
+                        <g class="st "><rect x="340" y="420" width="200" height="56" rx="14"/><text x="440.0" y="453.0" class="st-t">ReviewRound</text></g>
+                        <g class="st "><rect x="620" y="420" width="200" height="56" rx="14"/><text x="720.0" y="445.0" class="st-t">ReviewAssignment</text><text x="720.0" y="465.0" class="st-s">start and end date</text></g>
+                        <g class="st "><rect x="620" y="530" width="200" height="56" rx="14"/><text x="720.0" y="563.0" class="st-t">ExtensionRequest</text></g>
+                        <path d="M160 196 L160 278" class="st-edge" fill="none" />
+                        <text x="170" y="214" class="st-mult" text-anchor="start">1</text>
+                        <text x="170" y="272" class="st-mult" text-anchor="start">*</text>
+                        <text x="150" y="242" class="st-lbl" text-anchor="end">owns</text>
+                        <path d="M260 308 L338 308" class="st-edge" fill="none" />
+                        <text x="268" y="300" class="st-mult" text-anchor="start">1</text>
+                        <text x="330" y="300" class="st-mult" text-anchor="end">*</text>
+                        <path d="M230 280 L230 236 L660 236 L660 198" class="st-edge" fill="none" />
+                        <text x="445" y="228" class="st-lbl" text-anchor="middle">members  * – *</text>
+                        <path d="M470 280 L470 258 L700 258 L700 198" class="st-edge" fill="none" />
+                        <text x="585" y="250" class="st-lbl" text-anchor="middle">authors  * – *</text>
+                        <path d="M440 336 L440 418" class="st-edge" fill="none" />
+                        <text x="450" y="354" class="st-mult" text-anchor="start">1</text>
+                        <text x="450" y="412" class="st-mult" text-anchor="start">*</text>
+                        <path d="M360 336 L220 418" class="st-edge" fill="none" />
+                        <text x="354" y="352" class="st-mult" text-anchor="end">1</text>
+                        <text x="232" y="412" class="st-mult" text-anchor="start">*</text>
+                        <path d="M540 448 L618 448" class="st-edge" fill="none" />
+                        <text x="548" y="440" class="st-mult" text-anchor="start">1</text>
+                        <text x="610" y="440" class="st-mult" text-anchor="end">*</text>
+                        <path d="M780 420 L780 198" class="st-edge" fill="none" />
+                        <text x="790" y="300" class="st-lbl" text-anchor="start">reviewer</text>
+                        <text x="790" y="315" class="st-lbl" text-anchor="start">* – 1</text>
+                        <path d="M720 476 L720 528" class="st-edge" fill="none" />
+                        <text x="730" y="506" class="st-mult" text-anchor="start">0..1</text>
+                    </svg>
+                </div>
+            </section>
+        </div>
+    </dialog>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Ömer Turab Memiş. All rights reserved.</p>
-        </div>
+        <p>&copy; 2026 Ömer Turab Memiş</p>
     </footer>
-
+    <script>
+        document.querySelectorAll("[data-open]").forEach((button) => {
+            const sheet = document.getElementById(button.dataset.open);
+            button.addEventListener("click", () => sheet.showModal());
+        });
+        document.querySelectorAll("dialog.sheet").forEach((sheet) => {
+            sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+            sheet.addEventListener("click", (event) => {
+                if (event.target === sheet) sheet.close();
+            });
+            const tabs = [...sheet.querySelectorAll('[role="tab"]')];
+            const select = (tab) => {
+                tabs.forEach((t) => {
+                    const on = t === tab;
+                    t.setAttribute("aria-selected", String(on));
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+                });
+                tab.focus();
+            };
+            tabs.forEach((tab, i) => {
+                tab.addEventListener("click", () => select(tab));
+                tab.addEventListener("keydown", (event) => {
+                    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                    if (step) select(tabs[(i + step + tabs.length) % tabs.length]);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
